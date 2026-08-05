@@ -2566,7 +2566,8 @@ companyURL: "https://www.inria.fr/",
             <li>If <var>key</var> is <code>@context</code>, continue to
               the next <var>key</var>.</li>
             <li>Initialize <var>expanded property</var> to the result of
-              <span class="changed"><a>IRI expanding</a></span> <var>key</var>.</li>
+              <span class="changed"><a>IRI expanding</a></span> <var>key</var>.
+              Initialize <var>expanded value</var> to <code>null</code>.</li>
             <li>If <var>expanded property</var> is <code>null</code> or it neither
               contains a colon (<code>:</code>) nor it is a <a>keyword</a>,
               drop <var>key</var> by continuing to the next <var>key</var>.</li>
@@ -2828,9 +2829,7 @@ companyURL: "https://www.inria.fr/",
                   <span class="changed">and the {{JsonLdOptions/frameExpansion}}
                     and {{JsonLdOptions/ordered}} flags</span>.</li>
                 <li id="alg-expand-expanded-property-to-result">Unless <var>expanded value</var> is <code>null</code>,
-                  <span class="changed"><var>expanded property</var> is <code>@value</code>,
-                    and <var>input type</var> is not <code>@json</code>,</span>
-                    set the <var>expanded property</var> <a>entry</a> of <var>result</var> to
+                  set the <var>expanded property</var> <a>entry</a> of <var>result</var> to
                   <var>expanded value</var>.</li>
                 <li>Continue with the next <var>key</var> from <var>element</var>.</li>
               </ol>
@@ -7049,6 +7048,14 @@ companyURL: "https://www.inria.fr/",
       the clause for <var>useNativeTypes</var>.
       For more information, refer to
       <a href="https://github.com/w3c/json-ld-api/issues/670">issue 670</a>.
+    </li>
+    <li>2026-12-30: Revise steps 13.2 and
+      <a href="#alg-expand-expanded-property-to-result">13.4.16</a> of the
+      <a href="#expansion-algorithm">Expansion algorithm</a> to omit
+      <a>keywords</a> for which no expanded value is produced.
+      Previously, such keywords could appear in the expanded document with a `null` value.
+      For more information, refer to
+      <a href="https://github.com/w3c/json-ld-api/pull/731">pull request 731</a>.
     </li>
  </ul>
   </details>

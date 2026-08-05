@@ -996,6 +996,14 @@
       "expect": "expand/0132-out.jsonld",
       "option": {"specVersion": "json-ld-1.1"}
     }, {
+      "@id": "#t0134",
+      "@type": [ "jld:PositiveEvaluationTest", "jld:ExpandTest" ],
+      "name": "Keywords without an expanded value are dropped",
+      "purpose": "Tests that document expansion omits keywords for which no expanded value is produced.",
+      "input": "expand/0134-in.jsonld",
+      "expect": "expand/0134-out.jsonld",
+      "option": {"specVersion": "json-ld-1.1"}
+    },{
       "@id": "#tc001",
       "@type": ["jld:PositiveEvaluationTest", "jld:ExpandTest"],
       "name": "adding new term",
