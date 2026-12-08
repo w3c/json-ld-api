@@ -6449,6 +6449,23 @@ companyURL: "https://www.inria.fr/",
       This section details the parameters of that callback
       and the data structure used to return the retrieved context.</p>
 
+    <section id="publishing-remote-contexts" class="changed">
+      <h3>Publishing Remote Contexts</h3>
+
+      <p>A publisher of a context document at an HTTP or HTTPS URL for use as a
+        remote context MUST make a JSON-LD representation available at that URL.
+        When responding to an HTTP GET request without an <code>Accept</code> header
+        with a representation of the context document, the publisher MUST provide
+        a JSON-LD document with a top-level <code>@context</code> entry and a <a>Content-Type</a> of
+        <code>application/ld+json</code> or <code>application/json</code>.
+        The publisher MAY provide representations in other formats through HTTP
+        content negotiation.</p>
+
+      <p class="note">This requirement applies to Web publication. A custom
+        <a>LoadDocumentCallback</a> can use a local cache or other sources and formats
+        to obtain a context.</p>
+    </section>
+
     <section class="algorithm">
       <h3>LoadDocumentCallback</h3>
 
