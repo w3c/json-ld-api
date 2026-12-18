@@ -6916,7 +6916,7 @@ companyURL: "https://www.inria.fr/",
         <dt class="changed"><dfn>IRI confused with prefix</dfn></dt>
         <dd>When compacting an <a>IRI</a> would result in an <a>IRI</a>
           which could be confused with a <a>compact IRI</a>
-          (because its <a data-cite="RFC3986#section-3.1">IRI scheme</a> matches a <a>term definition</a> and it has no <a data-cite="RFC3986#section-3.1">IRI authority</a>).</dd>
+          (because its <a data-cite="RFC3986#section-3.1">IRI scheme</a> matches a <a>term definition</a> and it has no <a data-cite="RFC3986#section-3.2">IRI authority</a>).</dd>
         <dt><dfn>keyword redefinition</dfn></dt>
         <dd>A <a>keyword</a> redefinition has been detected.</dd>
         <dt><dfn>loading document failed</dfn></dt>
@@ -6986,7 +6986,7 @@ companyURL: "https://www.inria.fr/",
       <a href="#compaction-algorithm">Compaction Algorithm</a>
       step <a href="#alg-compact-12_8_9_6_1">12.8.9.6.1</a> to first expand
       <var>container key</var> before compacting it (as it can be a <a>Compact IRI</a>).
-      For more information, refer to <a href="https://github.com/w3c/json-ld-api/issues/514">issue 380</a>.
+      For more information, refer to <a href="https://github.com/w3c/json-ld-api/issues/514">issue 514</a>.
     </li>
     <li>2023-06-28: Changed <a href="#create-term-definition">Create Term Definition</a>
       in section 4.2 of the Context Processing Algorithms, to ensure that all
@@ -7316,7 +7316,7 @@ companyURL: "https://www.inria.fr/",
       into <a>node objects</a>.</li>
     <li>The <a href="#term-selection">Term Selection algorithm</a> has been
       updated to allow uses of containers for values which would otherwise not
-      match. This is used in the <a href="#expansion-algorithm">Compaction
+      match. This is used in the <a href="#compaction-algorithm">Compaction
       Algorithm</a> to use the <code>@none</code> keyword, or an alias, for
       values of maps for which there is no natural index. The <a
       href="#expansion-algorithm">Expansion Algorithm</a> removes this indexing
