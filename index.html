@@ -6519,7 +6519,7 @@ companyURL: "https://www.inria.fr/",
           the <var>promise</var> passing a <a data-link-for="JsonLdErrorCode">loading document failed</a> error.
         </li>
         <li>Create a new <a>RemoteDocument</a> <var>remote document</var> using
-          <var>url</var> as {{RemoteDocument/documentUrl}},
+          <var>documentUrl</var> as {{RemoteDocument/documentUrl}},
           <var>document</var> as {{RemoteDocument/document}},
           the returned <a>Content-Type</a> (without parameters) as {{RemoteDocument/contentType}},
           any returned <code>profile</code> parameter, or `null` as {{RemoteDocument/profile}},
@@ -6670,6 +6670,7 @@ companyURL: "https://www.inria.fr/",
               the <var>promise</var> is rejected with a <a>JsonLdError</a> whose {{JsonLdError/code}} is set to <a data-link-for="JsonLdErrorCode">loading document failed</a>
               and processing is terminated.</li>
             <li>Otherwise, the <a data-link-for="LoadDocumentOptions">extractAllScripts</a> option is <code>true</code>.
+              Let <var>input</var> be <var>document</var>.
               Set <var>document</var> to a new empty <a>array</a>.
               For each <a>JSON-LD script element</a> in <var>input</var>:
               <ol>
