@@ -6647,7 +6647,7 @@ companyURL: "https://www.inria.fr/",
           set <var>source</var> to the result of transforming the
           <a data-cite="DOM#dom-node-textcontent">textContent</a>
           of the first <a data-cite="HTML/scripting.html#the-script-element">script element</a> in <var>document</var>
-          having an <a data-cite="HTML/semantics.html#attr-link-type">type attribute</a>
+          having an <a data-cite="HTML/scripting.html#attr-script-type">type attribute</a>
           of <code>application/ld+json</code> along with the value of the
           <a data-link-for="LoadDocumentOptions">profile</a> option, if found.</li>
         <li>If <var>source</var> is still undefined and the <a data-link-for="LoadDocumentOptions">extractAllScripts</a> option is not present, or <code>false</code>,
@@ -6693,7 +6693,7 @@ companyURL: "https://www.inria.fr/",
       <p>The algorithm extracts the text content a
         <a>JSON-LD script element</a> into a <a>map</a> or <a>array</a> of <a>maps</a>.
         A <dfn>JSON-LD script element</dfn> is a <a data-cite="HTML/scripting.html#the-script-element">script element</a>
-        within an HTML [[HTML]] document with the <a data-cite="HTML/semantics.html#attr-link-type">type attribute</a> set to
+        within an HTML [[HTML]] document with the <a data-cite="HTML/scripting.html#attr-script-type">type attribute</a> set to
         <code>application/ld+json</code>.</p>
 
       <p>The algorithm takes a single required input variable: <var>source</var>,
@@ -6889,7 +6889,7 @@ companyURL: "https://www.inria.fr/",
         <dt class="changed"><dfn>invalid script element</dfn></dt>
         <dd class="changed">A <a data-cite="HTML/scripting.html#the-script-element">script element</a> in HTML input
           which is the target of a <a data-cite="RFC3986#section-3.5">fragment identifier</a>
-          does not have an appropriate <a data-cite="HTML/semantics.html#attr-link-type">type attribute</a>.</dd>
+          does not have an appropriate <a data-cite="HTML/scripting.html#attr-script-type">type attribute</a>.</dd>
         <dt><dfn>invalid set or list object</dfn></dt>
         <dd>A <a>set object</a> or <a>list object</a>
           with disallowed <a>entries</a>
