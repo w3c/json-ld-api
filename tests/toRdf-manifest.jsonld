@@ -708,6 +708,22 @@
       "expect": "toRdf/c038-out.nq",
       "option": {"specVersion": "json-ld-1.1"}
     }, {
+      "@id": "#tc041",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
+      "name": "Relative scoped context on a dependency",
+      "purpose": "A relative scoped context is resolved against the URL of the containing context, even if a term depending on the scoped term is listed first.",
+      "input": "toRdf/c041-in.jsonld",
+      "expect": "toRdf/c041-out.nq",
+      "option": {"specVersion": "json-ld-1.1"}
+    }, {
+      "@id": "#tc042",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
+      "name": "Recursive scoped context on a dependency",
+      "purpose": "A scoped context may refer to the containing context, even if a term depending on the scoped term is listed first.",
+      "input": "toRdf/c042-in.jsonld",
+      "expect": "toRdf/c042-out.nq",
+      "option": {"specVersion": "json-ld-1.1"}
+    }, {
       "@id": "#tdi01",
       "@type": [ "jld:PositiveEvaluationTest", "jld:ToRDFTest" ],
       "name": "Expand string using default and term directions",
@@ -3404,6 +3420,62 @@
       "option": {"specVersion": "json-ld-1.1"},
       "input": "toRdf/pr43-in.jsonld",
       "expect": "toRdf/pr43-out.nq"
+    }, {
+      "@id": "#tpr46",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ToRDFTest"],
+      "name": "Protects a prefix defined as a dependency through @id",
+      "purpose": "A prefix in a protected context is protected even if a term using it in @id is listed first.",
+      "option": {"specVersion": "json-ld-1.1"},
+      "input": "toRdf/pr46-in.jsonld",
+      "expectErrorCode": "protected term redefinition"
+    }, {
+      "@id": "#tpr47",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ToRDFTest"],
+      "name": "Protects a prefix defined as a dependency through a compact IRI term",
+      "purpose": "A prefix in a protected context is protected even if a compact IRI term using it is listed first.",
+      "option": {"specVersion": "json-ld-1.1"},
+      "input": "toRdf/pr47-in.jsonld",
+      "expectErrorCode": "protected term redefinition"
+    }, {
+      "@id": "#tpr48",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ToRDFTest"],
+      "name": "Protects a prefix defined as a dependency through @type",
+      "purpose": "A prefix in a protected context is protected even if a term using it in @type is listed first.",
+      "option": {"specVersion": "json-ld-1.1"},
+      "input": "toRdf/pr48-in.jsonld",
+      "expectErrorCode": "protected term redefinition"
+    }, {
+      "@id": "#tpr49",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ToRDFTest"],
+      "name": "Protects a prefix defined as a dependency through @reverse",
+      "purpose": "A prefix in a protected context is protected even if a term using it in @reverse is listed first.",
+      "option": {"specVersion": "json-ld-1.1"},
+      "input": "toRdf/pr49-in.jsonld",
+      "expectErrorCode": "protected term redefinition"
+    }, {
+      "@id": "#tpr50",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ToRDFTest"],
+      "name": "Protects a dependency of a term which is not protected",
+      "purpose": "Setting @protected to false in a term definition does not affect the protection of a prefix it depends on.",
+      "option": {"specVersion": "json-ld-1.1"},
+      "input": "toRdf/pr50-in.jsonld",
+      "expectErrorCode": "protected term redefinition"
+    }, {
+      "@id": "#tpr51",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
+      "name": "Does not protect a dependency with @protected set to false",
+      "purpose": "Setting @protected to false in the definition of a prefix takes precedence over the context, even if a term using the prefix is listed first.",
+      "option": {"specVersion": "json-ld-1.1"},
+      "input": "toRdf/pr51-in.jsonld",
+      "expect": "toRdf/pr51-out.nq"
+    }, {
+      "@id": "#tpr52",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
+      "name": "Property-scoped context overrides a protected prefix defined as a dependency",
+      "purpose": "A property-scoped context may override a protected prefix even if a term using the prefix is listed first.",
+      "option": {"specVersion": "json-ld-1.1"},
+      "input": "toRdf/pr52-in.jsonld",
+      "expect": "toRdf/pr52-out.nq"
     }, {
       "@id": "#trt01",
       "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
