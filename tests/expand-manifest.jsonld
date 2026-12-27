@@ -2899,6 +2899,14 @@
       "input": "expand/pr43-in.jsonld",
       "expect": "expand/pr43-out.jsonld"
     }, {
+      "@id": "#tpr44",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ExpandTest"],
+      "name": "Protected terms and remote property-scoped contexts",
+      "purpose": "Check overriding of a protected term from a remote property-scoped context.",
+      "option": {"specVersion": "json-ld-1.1"},
+      "input": "expand/pr44-in.jsonld",
+      "expect": "expand/pr44-out.jsonld"
+    }, {
       "@id": "#tso01",
       "@type": ["jld:NegativeEvaluationTest", "jld:ExpandTest"],
       "name": "@import is invalid in 1.0.",
