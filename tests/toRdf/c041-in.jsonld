@@ -1,0 +1,6 @@
+{
+  "@context": "c041/c041-context.jsonld",
+  "prefix": {
+    "scoped": "value"
+  }
+}
