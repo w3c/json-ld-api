@@ -1,0 +1,8 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": "yes",
+    "term": "http://example.org/term"
+  },
+  "term": "value"
+}
