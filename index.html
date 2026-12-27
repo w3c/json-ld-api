@@ -1550,6 +1550,9 @@ companyURL: "https://www.inria.fr/",
           and <var>validate scoped context</var> defaulting to <code>true</code>,
           which is used to limit recursion when validating possibly recursive <a>scoped contexts</a>.</span>.
         </p>
+      <p class="changed">The <dfn>dependency inputs</dfn> are
+        <var>base URL</var>, <var>protected</var>, <var>override protected</var>, and <var>remote contexts</var>.
+        They are passed on unchanged when defining a <a>term</a> that <var>term</var> depends on.</p>
       <ol>
         <li>If <var>defined</var> contains the <a>entry</a> <var>term</var> and the associated
           value is <code>true</code> (indicating that the
@@ -1618,7 +1621,8 @@ companyURL: "https://www.inria.fr/",
               error has been detected and processing is aborted.</li>
             <li>Set <var>type</var> to the result of
               <span class="changed"><a>IRI expanding</a> <var>type</var></span>,
-              using <var>local context</var>, and <var>defined</var>.</li>
+              using <var>local context</var>, <var>defined</var>,
+              <span class="changed">and the <a>dependency inputs</a></span>.</li>
             <li class="changed">If the expanded <var>type</var> is
               `@json` or `@none`, and <a>processing mode</a> is `json-ld-1.0`,
               an <a data-link-for="JsonLdErrorCode">invalid type mapping</a>
@@ -1650,7 +1654,8 @@ companyURL: "https://www.inria.fr/",
               result of
               <span class="changed"><a>IRI expanding</a></span>
               the value associated with the <code>@reverse</code> <a>entry</a>,
-              using <var>local context</var>, and <var>defined</var>.
+              using <var>local context</var>, <var>defined</var>,
+              <span class="changed">and the <a>dependency inputs</a></span>.
               If the result does not have the <a href="https://tools.ietf.org/html/rfc3987#section-2.2">form</a> of an <a>IRI</a> or a <a>blank node identifier</a>,
               an <a data-link-for="JsonLdErrorCode">invalid IRI mapping</a>
               error has been detected and processing is aborted.</li>
@@ -1690,7 +1695,8 @@ companyURL: "https://www.inria.fr/",
                   result of
                   <span class="changed"><a>IRI expanding</a></span>
                   the value associated with the <code>@id</code> <a>entry</a>,
-                  using <var>local context</var>, and <var>defined</var>.
+                  using <var>local context</var>, <var>defined</var>,
+                  <span class="changed">and the <a>dependency inputs</a></span>.
                   If the resulting <a>IRI mapping</a> is neither a <a>keyword</a>, nor an
                   <a>IRI</a>, nor a <a>blank node identifier</a>, an
                   <a data-link-for="JsonLdErrorCode">invalid IRI mapping</a>
@@ -1704,7 +1710,8 @@ companyURL: "https://www.inria.fr/",
                     <li>Set the value associated with <var>defined</var>'s <var>term</var> <a>entry</a> to
                       <code>true</code>.</li>
                     <li>If the result of <span class="changed"><a>IRI expanding</a></span> <var>term</var>
-                      using <var>local context</var>, and <var>defined</var>,
+                      using <var>local context</var>, <var>defined</var>,
+                      and the <a>dependency inputs</a>,
                       is not the same as the <a>IRI mapping</a> of <var>definition</var>,
                       an <a data-link-for="JsonLdErrorCode">invalid IRI mapping</a>
                       error has been detected and processing is aborted.</li>
@@ -1728,7 +1735,8 @@ companyURL: "https://www.inria.fr/",
               <a>prefix</a> that is an <a>entry</a> in <var>local context</var>
               a dependency has been found. Use this algorithm recursively passing
               <var>active context</var>, <var>local context</var>, the
-              <a>prefix</a> as <var>term</var>, and <var>defined</var>.</li>
+              <a>prefix</a> as <var>term</var>, <var>defined</var>,
+              <span class="changed">and the <a>dependency inputs</a></span>.</li>
             <li>If <var>term</var>'s <a>prefix</a> has a
               <a>term definition</a> in <var>active context</var>, set
               the <a>IRI mapping</a> of <var>definition</var> to the result of
@@ -3197,7 +3205,8 @@ companyURL: "https://www.inria.fr/",
     <section class="algorithm">
       <h3>Algorithm</h3>
 
-      <p>The algorithm takes two required and four optional input variables. The
+      <p>The algorithm takes two required and four optional input variables<span class="changed">,
+        and optionally the <a>dependency inputs</a></span>. The
         required inputs are an <var>active context</var> and a <var>value</var>
         to be expanded. The optional inputs are two flags,
         <var>document relative</var> and <var>vocab</var>, that specifying
@@ -3208,7 +3217,10 @@ companyURL: "https://www.inria.fr/",
         a <var>local context</var> and a map <var>defined</var> to be used when
         this algorithm is used during <a href="#context-processing-algorithm">Context Processing</a>.
         If not passed, the two flags are set to <code>false</code> and
-        <var>local context</var> and <var>defined</var> are initialized to <code>null</code>.</p>
+        <var>local context</var> and <var>defined</var> are initialized to <code>null</code>.
+        <span class="changed">The <a>dependency inputs</a> are only used to invoke the
+          <a href="#create-term-definition">Create Term Definition algorithm</a>,
+          and have the same defaults as in that algorithm.</span></p>
 
       <ol>
         <li>If <var>value</var> is a <a>keyword</a> or <code>null</code>,
@@ -3222,7 +3234,8 @@ companyURL: "https://www.inria.fr/",
           for <var>value</var> in <var>defined</var> is not <code>true</code>,
           invoke the <a href="#create-term-definition">Create Term Definition algorithm</a>,
           passing <var>active context</var>, <var>local context</var>,
-          <var>value</var> as <var>term</var>, and <var>defined</var>. This will ensure that
+          <var>value</var> as <var>term</var>, <var>defined</var>,
+          <span class="changed">and the <a>dependency inputs</a></span>. This will ensure that
           a <a>term definition</a> is created for <var>value</var> in
           <var>active context</var> during <a href="#context-processing-algorithm">Context Processing</a>.
         </li>
@@ -3251,7 +3264,8 @@ companyURL: "https://www.inria.fr/",
               <a href="#create-term-definition">Create Term Definition algorithm</a>,
               passing <var>active context</var>,
               <var>local context</var>, <var>prefix</var> as <var>term</var>,
-              and <var>defined</var>. This will ensure that a
+              <var>defined</var>,
+              <span class="changed">and the <a>dependency inputs</a></span>. This will ensure that a
               <a>term definition</a> is created for <a>prefix</a>
               in <var>active context</var> during
               <a href="#context-processing-algorithm">Context Processing</a>.</li>
@@ -7055,6 +7069,14 @@ companyURL: "https://www.inria.fr/",
       the clause for <var>useNativeTypes</var>.
       For more information, refer to
       <a href="https://github.com/w3c/json-ld-api/issues/670">issue 670</a>.
+    </li>
+    <li>2026-12-27: Changed the <a href="#create-term-definition">Create Term Definition algorithm</a>
+      and the <a href="#iri-expansion">IRI Expansion algorithm</a>
+      to pass on <var>base URL</var>, <var>protected</var>, <var>override protected</var>,
+      and <var>remote contexts</var> when defining a <a>term</a> that another <a>term</a> depends on,
+      so that they apply regardless of the order of <a>entries</a>
+      in the <a data-cite="JSON-LD11#dfn-context-definition">context definition</a>.
+      For more information, refer to <a href="https://github.com/w3c/json-ld-api/issues/749">issue 749</a>.
     </li>
  </ul>
   </details>
