@@ -1,0 +1,5 @@
+[{
+  "http://example.org/ns#": [{
+    "http://example.org/ns#term": [{"@value": "value"}]
+  }]
+}]

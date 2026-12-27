@@ -1,0 +1,5 @@
+[{
+  "http://example.org/ns#": [{
+    "http://example.org/scoped": [{"@value": "value"}]
+  }]
+}]

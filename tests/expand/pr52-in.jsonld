@@ -1,0 +1,17 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "prefix": "http://example.org/ns#",
+    "property": {
+      "@id": "http://example.org/property",
+      "@context": {
+        "term": "prefix:term",
+        "prefix": "http://example.com/other#"
+      }
+    }
+  },
+  "property": {
+    "term": "value"
+  }
+}

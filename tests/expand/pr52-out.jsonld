@@ -1,0 +1,5 @@
+[{
+  "http://example.org/property": [{
+    "http://example.com/other#term": [{"@value": "value"}]
+  }]
+}]
