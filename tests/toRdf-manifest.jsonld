@@ -3405,6 +3405,14 @@
       "input": "toRdf/pr43-in.jsonld",
       "expect": "toRdf/pr43-out.nq"
     }, {
+      "@id": "#tpr45",
+      "@type": ["jld:NegativeEvaluationTest", "jld:ToRDFTest"],
+      "name": "Context-level @protected must be boolean valued",
+      "purpose": "Verifies that an exception is raised when the value of @protected in a context definition is not a boolean.",
+      "option": {"specVersion": "json-ld-1.1"},
+      "input": "toRdf/pr45-in.jsonld",
+      "expectErrorCode": "invalid @protected value"
+    }, {
       "@id": "#trt01",
       "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
       "name": "Representing numbers >= 1e21",
