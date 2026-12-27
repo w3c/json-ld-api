@@ -1,0 +1,5 @@
+{
+  "@context": {
+    "scoped": "http://example.org/scoped"
+  }
+}
