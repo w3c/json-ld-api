@@ -1,0 +1,11 @@
+{
+  "@context": [{
+    "@version": 1.1,
+    "@protected": true,
+    "prefix:term": {"@type": "@id"},
+    "prefix": "http://example.org/ns#"
+  }, {
+    "prefix": "http://example.com/other#"
+  }],
+  "prefix": "value"
+}
