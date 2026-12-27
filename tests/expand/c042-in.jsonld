@@ -1,0 +1,6 @@
+{
+  "@context": "c042-context.jsonld",
+  "prefix": {
+    "term": "value"
+  }
+}
