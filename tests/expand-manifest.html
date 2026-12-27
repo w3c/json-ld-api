@@ -4360,6 +4360,62 @@
             </dd>
           </dl>
         </dd>
+        <dt id='tc041'>
+          Test tc041 Relative scoped context on a dependency
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tc041</dd>
+            <dt>Type</dt>
+            <dd>jld:PositiveEvaluationTest, jld:ExpandTest</dd>
+            <dt>Purpose</dt>
+            <dd>A relative scoped context is resolved against the URL of the containing context, even if a term depending on the scoped term is listed first.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='expand/c041-in.jsonld'>expand/c041-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              <a href='expand/c041-out.jsonld'>expand/c041-out.jsonld</a>
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+              </dl>
+            </dd>
+          </dl>
+        </dd>
+        <dt id='tc042'>
+          Test tc042 Recursive scoped context on a dependency
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tc042</dd>
+            <dt>Type</dt>
+            <dd>jld:PositiveEvaluationTest, jld:ExpandTest</dd>
+            <dt>Purpose</dt>
+            <dd>A scoped context may refer to the containing context, even if a term depending on the scoped term is listed first.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='expand/c042-in.jsonld'>expand/c042-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              <a href='expand/c042-out.jsonld'>expand/c042-out.jsonld</a>
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+              </dl>
+            </dd>
+          </dl>
+        </dd>
         <dt id='tdi01'>
           Test tdi01 Expand string using default and term directions
         </dt>
@@ -4602,6 +4658,34 @@
             <dt>expect</dt>
             <dd>
               invalid value object
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+              </dl>
+            </dd>
+          </dl>
+        </dd>
+        <dt id='tdi13'>
+          Test tdi13 Default @direction is inherited by a scoped context
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tdi13</dd>
+            <dt>Type</dt>
+            <dd>jld:PositiveEvaluationTest, jld:ExpandTest</dd>
+            <dt>Purpose</dt>
+            <dd>The active context&#39;s default base direction persists through processing of a context with no @direction entry; a value inside a property-scoped context inherits it like the default language.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='expand/di13-in.jsonld'>expand/di13-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              <a href='expand/di13-out.jsonld'>expand/di13-out.jsonld</a>
             </dd>
             <dt>Options</dt>
             <dd>
@@ -9738,6 +9822,202 @@
             <dt>expect</dt>
             <dd>
               <a href='expand/pr43-out.jsonld'>expand/pr43-out.jsonld</a>
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+              </dl>
+            </dd>
+          </dl>
+        </dd>
+        <dt id='tpr46'>
+          Test tpr46 Protects a prefix defined as a dependency through @id
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tpr46</dd>
+            <dt>Type</dt>
+            <dd>jld:NegativeEvaluationTest, jld:ExpandTest</dd>
+            <dt>Purpose</dt>
+            <dd>A prefix in a protected context is protected even if a term using it in @id is listed first.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='expand/pr46-in.jsonld'>expand/pr46-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              protected term redefinition
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+              </dl>
+            </dd>
+          </dl>
+        </dd>
+        <dt id='tpr47'>
+          Test tpr47 Protects a prefix defined as a dependency through a compact IRI term
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tpr47</dd>
+            <dt>Type</dt>
+            <dd>jld:NegativeEvaluationTest, jld:ExpandTest</dd>
+            <dt>Purpose</dt>
+            <dd>A prefix in a protected context is protected even if a compact IRI term using it is listed first.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='expand/pr47-in.jsonld'>expand/pr47-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              protected term redefinition
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+              </dl>
+            </dd>
+          </dl>
+        </dd>
+        <dt id='tpr48'>
+          Test tpr48 Protects a prefix defined as a dependency through @type
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tpr48</dd>
+            <dt>Type</dt>
+            <dd>jld:NegativeEvaluationTest, jld:ExpandTest</dd>
+            <dt>Purpose</dt>
+            <dd>A prefix in a protected context is protected even if a term using it in @type is listed first.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='expand/pr48-in.jsonld'>expand/pr48-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              protected term redefinition
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+              </dl>
+            </dd>
+          </dl>
+        </dd>
+        <dt id='tpr49'>
+          Test tpr49 Protects a prefix defined as a dependency through @reverse
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tpr49</dd>
+            <dt>Type</dt>
+            <dd>jld:NegativeEvaluationTest, jld:ExpandTest</dd>
+            <dt>Purpose</dt>
+            <dd>A prefix in a protected context is protected even if a term using it in @reverse is listed first.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='expand/pr49-in.jsonld'>expand/pr49-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              protected term redefinition
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+              </dl>
+            </dd>
+          </dl>
+        </dd>
+        <dt id='tpr50'>
+          Test tpr50 Protects a dependency of a term which is not protected
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tpr50</dd>
+            <dt>Type</dt>
+            <dd>jld:NegativeEvaluationTest, jld:ExpandTest</dd>
+            <dt>Purpose</dt>
+            <dd>Setting @protected to false in a term definition does not affect the protection of a prefix it depends on.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='expand/pr50-in.jsonld'>expand/pr50-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              protected term redefinition
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+              </dl>
+            </dd>
+          </dl>
+        </dd>
+        <dt id='tpr51'>
+          Test tpr51 Does not protect a dependency with @protected set to false
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tpr51</dd>
+            <dt>Type</dt>
+            <dd>jld:PositiveEvaluationTest, jld:ExpandTest</dd>
+            <dt>Purpose</dt>
+            <dd>Setting @protected to false in the definition of a prefix takes precedence over the context, even if a term using the prefix is listed first.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='expand/pr51-in.jsonld'>expand/pr51-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              <a href='expand/pr51-out.jsonld'>expand/pr51-out.jsonld</a>
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+              </dl>
+            </dd>
+          </dl>
+        </dd>
+        <dt id='tpr52'>
+          Test tpr52 Property-scoped context overrides a protected prefix defined as a dependency
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tpr52</dd>
+            <dt>Type</dt>
+            <dd>jld:PositiveEvaluationTest, jld:ExpandTest</dd>
+            <dt>Purpose</dt>
+            <dd>A property-scoped context may override a protected prefix even if a term using the prefix is listed first.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='expand/pr52-in.jsonld'>expand/pr52-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              <a href='expand/pr52-out.jsonld'>expand/pr52-out.jsonld</a>
             </dd>
             <dt>Options</dt>
             <dd>
