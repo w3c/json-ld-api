@@ -1463,6 +1463,10 @@ companyURL: "https://www.inria.fr/",
                   </li>
               </ol>
             </li>
+            <li id="alg-context-protected" class="changed">If <var>context</var> has an <code>@protected</code> <a>entry</a>
+              whose value is not <a>boolean</a> <code>true</code> or <code>false</code>,
+              an <a data-link-for="JsonLdErrorCode">invalid @protected value</a>
+              error has been detected and processing is aborted.</li>
             <li>Create a <a class="changed">map</a> <var>defined</var> to keep
               track of whether or not a <a>term</a> has already been defined
               or is currently being defined during recursion.</li>
@@ -7055,6 +7059,13 @@ companyURL: "https://www.inria.fr/",
       the clause for <var>useNativeTypes</var>.
       For more information, refer to
       <a href="https://github.com/w3c/json-ld-api/issues/670">issue 670</a>.
+    </li>
+    <li>2026-12-27: Added step <a href="#alg-context-protected">5.12</a> to the
+      <a href="#context-processing-algorithm">Context Processing algorithm</a>
+      to check that the value of an `@protected` entry in a
+      <a data-cite="JSON-LD11#dfn-context-definition">context definition</a>
+      is a <a>boolean</a>.
+      For more information, refer to <a href="https://github.com/w3c/json-ld-api/issues/752">issue 752</a>.
     </li>
  </ul>
   </details>
