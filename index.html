@@ -6945,6 +6945,32 @@ companyURL: "https://www.inria.fr/",
     See <a href="https://w3c.github.io/json-ld-bp/#consuming">Consuming</a>
     in <cite>JSON-LD Best Practices</cite>
     for guidance on choosing a context resolution policy.</p>
+
+  <section id="security-resource-limits" class="informative"><h4>Resource Limits</h4>
+    <p>A small JSON-LD document can require a disproportionate amount of memory,
+      processing time, or network traffic.
+      Applications that process documents from untrusted sources
+      are advised to use implementations that allow limits to be configured for:</p>
+    <ul>
+      <li>the size and nesting depth of the input document;</li>
+      <li>the number, size, and nesting depth of <a>contexts</a>,
+        including <a>embedded contexts</a> and <a>scoped contexts</a>;</li>
+      <li>the size of the output;</li>
+      <li>the total processing time.</li>
+    </ul>
+    <p>The <a data-link-for="JsonLdErrorCode">context overflow</a> error
+      limits the number of remote contexts in a single chain of context processing.
+      It does not limit the total number of contexts retrieved or processed for a document,
+      or their size, and it does not count contexts defined inline
+      or retrieved using <code>@import</code>.</p>
+    <p>A <a data-link-for="JsonLdOptions">documentLoader</a> that accesses the network
+      can limit the size of each response, the number of redirects,
+      and the time taken to retrieve a document.</p>
+    <p>Operations performed on the results of these algorithms can need limits of their own.
+      For example, a maliciously constructed RDF dataset
+      can take a very long time to canonicalize;
+      see <a data-cite="RDF-CANON#dataset-poisoning">Dataset Poisoning</a> in [[RDF-CANON]].</p>
+  </section>
 </section>
 
 <section id="privacy"><h3>Privacy Considerations</h3>
