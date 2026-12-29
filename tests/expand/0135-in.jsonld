@@ -1,0 +1,7 @@
+{
+  "@context": {
+    "term": {"@id": "http://example.com/term", "@container": null}
+  },
+  "@id": "http://example.com/id",
+  "term": ["v1", "v2"]
+}
