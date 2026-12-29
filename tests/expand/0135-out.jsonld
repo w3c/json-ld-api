@@ -1,0 +1,4 @@
+[{
+  "@id": "http://example.com/id",
+  "http://example.com/term": [{"@value": "v1"}, {"@value": "v2"}]
+}]
