@@ -1654,11 +1654,12 @@ companyURL: "https://www.inria.fr/",
               If the result does not have the <a href="https://tools.ietf.org/html/rfc3987#section-2.2">form</a> of an <a>IRI</a> or a <a>blank node identifier</a>,
               an <a data-link-for="JsonLdErrorCode">invalid IRI mapping</a>
               error has been detected and processing is aborted.</li>
-            <li>If <var>value</var> contains an <code>@container</code> <a>entry</a>,
+            <li id="ctd-reverse-container">If <var>value</var> contains an <code>@container</code> <a>entry</a>
+              <span class="changed">and its value is not <code>null</code></span>,
               set the <a>container mapping</a> of <var>definition</var>
               to <span class="changed">an <a>array</a> containing</span> its value;
-              if its value is neither <code>@set</code>, nor
-              <code>@index</code>, nor <code>null</code>, an
+              if its value is neither <code>@set</code> nor
+              <code>@index</code>, an
               <a data-link-for="JsonLdErrorCode">invalid reverse property</a>
               error has been detected (reverse properties only support set- and
               index-containers) and processing is aborted.</li>
@@ -1759,7 +1760,8 @@ companyURL: "https://www.inria.fr/",
           If it does not have a <a>vocabulary mapping</a>, an
           <a data-link-for="JsonLdErrorCode">invalid IRI mapping</a>
           error been detected and processing is aborted.</li>
-        <li>If <var>value</var> contains the <a>entry</a> <code>@container</code>:
+        <li id="ctd-container-entry">If <var>value</var> contains the <a>entry</a> <code>@container</code>
+          <span class="changed">and its value is not <code>null</code></span>:
           <ol>
             <li id="ctd-container">Initialize <var>container</var> to the value associated with the
               <code>@container</code> <a>entry</a>, which MUST be either
@@ -6834,7 +6836,7 @@ companyURL: "https://www.inria.fr/",
           it is neither an <a>IRI</a> nor <code>null</code>.</dd>
         <dt><dfn>invalid container mapping</dfn></dt>
         <dd>An <code>@container</code> <a>entry</a> was encountered
-          whose value was not one of the following <a>strings</a>:
+          whose value was <span class="changed">neither <code>null</code> nor</span> one of the following <a>strings</a>:
           <code>@list</code>,
           <code>@set</code>,
           <code>@language</code>,
@@ -7055,6 +7057,13 @@ companyURL: "https://www.inria.fr/",
       the clause for <var>useNativeTypes</var>.
       For more information, refer to
       <a href="https://github.com/w3c/json-ld-api/issues/670">issue 670</a>.
+    </li>
+    <li>2026-12-29: Changed <a href="#ctd-reverse-container">step 13.5</a>
+      and <a href="#ctd-container-entry">step 19</a> of the
+      <a href="#create-term-definition">Create Term Definition algorithm</a>
+      so that an `@container` <a>entry</a> whose value is <code>null</code>
+      is equivalent to having no `@container` <a>entry</a>.
+      For more information, refer to <a href="https://github.com/w3c/json-ld-api/issues/750">issue 750</a>.
     </li>
  </ul>
   </details>
