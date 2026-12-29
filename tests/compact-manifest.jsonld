@@ -976,6 +976,14 @@
       "expect": "compact/0115-out.jsonld",
       "option": {"specVersion": "json-ld-1.1"}
     }, {
+      "@id": "#t0116",
+      "@type": ["jld:PositiveEvaluationTest", "jld:CompactTest"],
+      "name": "Reverse term definition with @container: null",
+      "purpose": "A null value for @container in a reverse term definition is equivalent to having no @container entry, so the term is selected.",
+      "input": "compact/0116-in.jsonld",
+      "context": "compact/0116-context.jsonld",
+      "expect": "compact/0116-out.jsonld"
+    }, {
       "@id": "#tc001",
       "@type": ["jld:PositiveEvaluationTest", "jld:CompactTest"],
       "name": "adding new term",
