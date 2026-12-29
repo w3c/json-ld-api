@@ -1,0 +1,10 @@
+{
+  "@context": {
+    "term": {"@reverse": "http://example.com/term", "@container": null}
+  },
+  "@id": "http://example.com/a",
+  "term": {
+    "@id": "http://example.com/b",
+    "http://example.com/name": "B"
+  }
+}

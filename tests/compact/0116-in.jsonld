@@ -1,0 +1,9 @@
+[{
+  "@id": "http://example.com/a",
+  "@reverse": {
+    "http://example.com/term": [{
+      "@id": "http://example.com/b",
+      "http://example.com/name": [{"@value": "B"}]
+    }]
+  }
+}]

@@ -404,6 +404,13 @@
       "input": "toRdf/0133-in.jsonld",
       "expect": "toRdf/0133-out.nq"
     }, {
+      "@id": "#t0135",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
+      "name": "Term definition with @container: null",
+      "purpose": "A null value for @container in a term definition is equivalent to having no @container entry.",
+      "input": "toRdf/0135-in.jsonld",
+      "expect": "toRdf/0135-out.nq"
+    }, {
       "@id": "#tc001",
       "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
       "name": "adding new term",

@@ -1268,6 +1268,27 @@
             </dd>
           </dl>
         </dd>
+        <dt id='t0135'>
+          Test t0135 Term definition with @container: null
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#t0135</dd>
+            <dt>Type</dt>
+            <dd>jld:PositiveEvaluationTest, jld:ToRDFTest</dd>
+            <dt>Purpose</dt>
+            <dd>A null value for @container in a term definition is equivalent to having no @container entry.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='toRdf/0135-in.jsonld'>toRdf/0135-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              <a href='toRdf/0135-out.nq'>toRdf/0135-out.nq</a>
+            </dd>
+          </dl>
+        </dd>
         <dt id='tc001'>
           Test tc001 adding new term
         </dt>
@@ -2692,6 +2713,40 @@
             </dd>
             <dt>Requires</dt>
             <dd>CompoundLiteral</dd>
+          </dl>
+        </dd>
+        <dt id='tdi13'>
+          Test tdi13 rdfDirection: i18n-datatype with direction inherited by a scoped context
+        </dt>
+        <dd>
+          <dl class='entry'>
+            <dt>id</dt>
+            <dd>#tdi13</dd>
+            <dt>Type</dt>
+            <dd>jld:PositiveEvaluationTest, jld:ToRDFTest</dd>
+            <dt>Purpose</dt>
+            <dd>A literal inside a property-scoped context inherits the default base direction and generates the i18n datatype.</dd>
+            <dt>input</dt>
+            <dd>
+              <a href='toRdf/di13-in.jsonld'>toRdf/di13-in.jsonld</a>
+            </dd>
+            <dt>expect</dt>
+            <dd>
+              <a href='toRdf/di13-out.nq'>toRdf/di13-out.nq</a>
+            </dd>
+            <dt>Options</dt>
+            <dd>
+              <dl class='options'>
+                <dt>specVersion</dt>
+                <dd>json-ld-1.1</dd>
+                <dt>rdfDirection</dt>
+                <dd>i18n-datatype</dd>
+                <dt>normative</dt>
+                <dd>false</dd>
+              </dl>
+            </dd>
+            <dt>Requires</dt>
+            <dd>I18nDatatype</dd>
           </dl>
         </dd>
         <dt id='te001'>
