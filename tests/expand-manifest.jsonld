@@ -1011,6 +1011,13 @@
       "expect": "expand/0133-out.jsonld",
       "option": {"specVersion": "json-ld-1.1"}
     }, {
+      "@id": "#t0135",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ExpandTest"],
+      "name": "Term definition with @container: null",
+      "purpose": "A null value for @container in a term definition is equivalent to having no @container entry.",
+      "input": "expand/0135-in.jsonld",
+      "expect": "expand/0135-out.jsonld"
+    }, {
       "@id": "#tc001",
       "@type": ["jld:PositiveEvaluationTest", "jld:ExpandTest"],
       "name": "adding new term",
