@@ -4,7 +4,7 @@
     "@protected": true,
     "bar": "http://ignored.org/bar",
     "foo": {
-      "@context": "pr44-context.jsonld"
+      "@context": "pr53-context.jsonld"
     }
   },
   "@id": "ex:outer",

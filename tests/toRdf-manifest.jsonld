@@ -3405,6 +3405,14 @@
       "input": "toRdf/pr43-in.jsonld",
       "expect": "toRdf/pr43-out.nq"
     }, {
+      "@id": "#tpr53",
+      "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
+      "name": "Protected terms and remote property-scoped contexts",
+      "purpose": "Check overriding of a protected term from a remote property-scoped context.",
+      "option": {"specVersion": "json-ld-1.1"},
+      "input": "toRdf/pr53-in.jsonld",
+      "expect": "toRdf/pr53-out.nq"
+    }, {
       "@id": "#trt01",
       "@type": ["jld:PositiveEvaluationTest", "jld:ToRDFTest"],
       "name": "Representing numbers >= 1e21",
