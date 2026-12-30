@@ -1561,6 +1561,24 @@
       "expect": "compact/js11-out.jsonld",
       "option": {"specVersion": "json-ld-1.1"}
     }, {
+      "@id": "#tjs12",
+      "@type": ["jld:PositiveEvaluationTest", "jld:CompactTest"],
+      "name": "Preserve @type, @language and @direction on a property mapped to @json",
+      "purpose": "Preserve each value's datatype, language or direction when no term matches.",
+      "input": "compact/js12-in.jsonld",
+      "context": "compact/js12-context.jsonld",
+      "expect": "compact/js12-out.jsonld",
+      "option": {"specVersion": "json-ld-1.1"}
+    }, {
+      "@id": "#tjs13",
+      "@type": ["jld:PositiveEvaluationTest", "jld:CompactTest"],
+      "name": "Leave IRI keys inside JSON literals unchanged",
+      "purpose": "Term definitions do not apply inside JSON literals.",
+      "input": "compact/js13-in.jsonld",
+      "context": "compact/js13-context.jsonld",
+      "expect": "compact/js13-out.jsonld",
+      "option": {"specVersion": "json-ld-1.1"}
+    }, {
       "@id": "#tla01",
       "@type": ["jld:PositiveEvaluationTest", "jld:CompactTest"],
       "name": "most specific term matching in @list.",
