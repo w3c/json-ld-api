@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "http://example.com/p": {"@id": "http://example.com/p", "@type": "@json"}
+  },
+  "http://example.com/p": [
+    {"@value": "2026-12-29", "@type": "http://www.w3.org/2001/XMLSchema#date"},
+    {"@value": "Hello", "@language": "en"},
+    {"@value": "Hello", "@direction": "ltr"}
+  ]
+}

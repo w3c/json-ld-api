@@ -1,0 +1,6 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "http://example.com/p": {"@id": "http://example.com/p", "@type": "@json"}
+  }
+}

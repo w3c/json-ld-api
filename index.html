@@ -3491,15 +3491,19 @@ companyURL: "https://www.inria.fr/",
                 and <code>true</code> for <var>override protected</var></span>.</li>
           </ol>
         </li>
-        <li>If <var>element</var> has an <code>@value</code> or <code>@id</code>
-          <a>entry</a> and the result of using the
-          <a href="#value-compaction">Value Compaction algorithm</a>,
-          passing <var>active context</var>,
-          <var>active property</var>, and <var>element</var> as <var>value</var> is
-          a <a>scalar</a>,
-          <span class="changed">or the <a>term definition</a> for <var>active property</var>
-            has a <a>type mapping</a> of <code>@json</code>,</span>
-          return that result.</li>
+        <li class="changed">If <var>element</var> has an <code>@value</code> or <code>@id</code> <a>entry</a>:
+          <ol>
+            <li>If the <a>term definition</a> for <var>active property</var>
+              has a <a>type mapping</a> of <code>@json</code> and <var>element</var>
+              has an <code>@type</code> <a>entry</a> whose value is <code>@json</code>,
+              return the value associated with the <code>@value</code> <a>entry</a> of <var>element</var>.</li>
+            <li>Initialize <var>compacted value</var> to the result of using the
+              <a href="#value-compaction">Value Compaction algorithm</a>,
+              passing <var>active context</var>, <var>active property</var>,
+              and <var>element</var> as <var>value</var>.</li>
+            <li>If <var>compacted value</var> is not <code>null</code>, return <var>compacted value</var>.</li>
+          </ol>
+        </li>
         <li class="changed">If <var>element</var> is a
           <a>list object</a>, and the <a>container mapping</a> for
           <var>active property</var> in <var>active context</var> <span class="changed">includes</span> <code>@list</code>,
@@ -4280,7 +4284,8 @@ companyURL: "https://www.inria.fr/",
         can be compacted to a <a>string</a> by returning the result of
         using the <a href="#iri-compaction">IRI Compaction algorithm</a>
         to compact the value associated with the <code>@id</code> <a>entry</a>.
-        Otherwise, <var>value</var> cannot be compacted and is returned as is.</p>
+        Otherwise, <var>value</var> cannot be compacted and
+        <span class="changed"><code>null</code> is returned</span>.</p>
 
       <p>For the latter case, it might be possible to compact <var>value</var>
         just into the value associated with the <code>@value</code> <a>entry</a>.
@@ -4305,15 +4310,6 @@ companyURL: "https://www.inria.fr/",
         to be compacted.</p>
 
       <ol>
-        <li>Initialize <var>result</var> to a copy of <var>value</var>.</li>
-        <li class="changed">If the <var>active context</var> has a `null`
-          <a data-lt='context-inverse'>inverse context</a>,
-          set <a data-lt='context-inverse'>inverse context</a> in <var>active context</var>
-          to the result of calling the
-          <a href="#inverse-context-creation">Inverse Context Creation algorithm</a>
-          using <var>active context</var>.</li>
-        <li>Initialize <var>inverse context</var> to the value of
-          <a data-lt='context-inverse'>inverse context</a> in <var>active context</var>.</li>
         <li>Initialize <var>language</var> to the <a>language mapping</a> for <var>active property</var>
           in <var>active context</var>, if any, otherwise to the <a>default language</a>
           of <var>active context</var>.</li>
@@ -4324,37 +4320,33 @@ companyURL: "https://www.inria.fr/",
           and has no other <a>entries</a> other than `@index`:
           <ol>
             <li>If the <a>type mapping</a> of <var>active property</var>
-              is set to <code>@id</code>, set <var>result</var> to the result of
+              is set to <code>@id</code>, <span class="changed">return</span> the result of
               <span class="changed"><a>IRI compacting</a>
                 the value associated with the <code>@id</code> <a>entry</a>
                 using `false` for <var>vocab</var></span>.</li>
             <li>Otherwise, if the <a>type mapping</a> of <var>active property</var>
-              is set to <code>@vocab</code>, set <var>result</var> to the result of
+              is set to <code>@vocab</code>, <span class="changed">return</span> the result of
               <span class="changed"><a>IRI compacting</a>
                 the value associated with the <code>@id</code> <a>entry</a></span>.</li>
           </ol>
         </li>
+        <li class="changed">Otherwise, if <var>value</var> has an <code>@id</code> <a>entry</a>,
+          return <code>null</code>.</li>
         <li>Otherwise, if <var>value</var> has an <code>@type</code> <a>entry</a> whose
           value matches the <a>type mapping</a> of <var>active property</var>,
-          set <var>result</var> to the value associated with the <code>@value</code> <a>entry</a>
+          <span class="changed">return</span> the value associated with the <code>@value</code> <a>entry</a>
           of <var>value</var>.</li>
         <li class="changed">Otherwise, if the <a>type mapping</a> of <var>active property</var> is <code>@none</code>,
           or <var>value</var> has an `@type` <a>entry</a>,
           and the value of `@type` in <var>value</var> does not match the <a>type mapping</a> of <var>active property</var>,
-          leave <var>value</var> as is, as value compaction is disabled.
-          <ol>
-            <li>Replace any value of <code>@type</code> in <var>result</var> with the result of
-              <span class="changed"><a>IRI compacting</a></span>
-              the value of the <code>@type</code> <a>entry</a>.</li>
-          </ol>
-        </li>
+          return <code>null</code>, as value compaction is disabled.</li>
         <li>Otherwise, if the value of the <code>@value</code> <a>entry</a> is not a <a>string</a>:
           <ol>
             <li>If <var>value</var> has an `@index` <a>entry</a>,
               and the <a>container mapping</a> associated to <var>active property</var>
               includes <code>@index</code>,
               or if <var>value</var> has no `@index` <a>entry</a>,
-              set <var>result</var> to the value associated with the `@value` <a>entry</a>.</li>
+              <span class="changed">return</span> the value associated with the `@value` <a>entry</a>.</li>
           </ol>
         </li>
         <li id="alg-valcompact-lang-dir">Otherwise, if <var>value</var> has an <code>@language</code> <a>entry</a>
@@ -4369,13 +4361,10 @@ companyURL: "https://www.inria.fr/",
               and the <a>container mapping</a> associated to <var>active property</var>
               includes <code>@index</code>,
               or <var>value</var> has no `@index` <a>entry</a>,
-              set <var>result</var> to the value associated with the `@value` <a>entry</a>.</li>
+              <span class="changed">return</span> the value associated with the `@value` <a>entry</a>.</li>
           </ol>
         </li>
-        <li>If <var>result</var> is a <var>map</var>,
-          replace each key in <var>result</var> with the result of
-          <span class="changed"><a>IRI compacting</a> that key</span>.</li>
-        <li>Return <var>result</var>.</li>
+        <li class="changed">Return <code>null</code>.</li>
       </ol>
     </section>
   </section> <!-- end of Value Compaction algorithm -->
@@ -7055,6 +7044,17 @@ companyURL: "https://www.inria.fr/",
       the clause for <var>useNativeTypes</var>.
       For more information, refer to
       <a href="https://github.com/w3c/json-ld-api/issues/670">issue 670</a>.
+    </li>
+    <li>2026-12-28: Simplify the <a href="#value-compaction">Value Compaction algorithm</a>
+      by removing the unused inverse context and the copy of the input.
+      The algorithm now returns a <a>scalar</a> for a compacted value and <code>null</code> otherwise.
+      For more information, refer to <a href="https://github.com/w3c/json-ld-api/issues/653">issue 653</a>.
+    </li>
+    <li>2026-12-28: Handle <a>JSON literals</a> directly in the
+      <a href="#compaction-algorithm">Compaction algorithm</a>.
+      When both the <a>type mapping</a> and <code>@type</code> are <code>@json</code>,
+      return <code>@value</code> unchanged. Keys inside JSON literals are no longer IRI compacted.
+      For more information, refer to <a href="https://github.com/w3c/json-ld-api/pull/766#discussion_r5086542882">the discussion in issue 653</a>.
     </li>
  </ul>
   </details>
