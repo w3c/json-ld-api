@@ -3738,12 +3738,13 @@ companyURL: "https://www.inria.fr/",
                           where the key is the result of
                           <span class="changed"><a>IRI compacting</a> `@list`</span>
                           and the value is the original <var>compacted item</var>.</li>
-                        <li>If <var>expanded item</var> contains the <a>entry</a>
-                          <code>@index</code>-<var>value</var>, then add an <a>entry</a>
+                        <li>If <var>expanded item</var> contains an <a>entry</a>
+                          <code>@index</code>, then add an <a>entry</a>
                           to <var>compacted item</var> where the key is the
                           result of
                           <span class="changed"><a>IRI compacting</a> `@index`</span>
-                          and value is <var>value</var>.</li>
+                          and the value is the value of the <code>@index</code> <a>entry</a>
+                          in <var>expanded item</var>.</li>
                         <li>Use <a>add value</a> to add <var>compacted item</var>
                           to the <var>item active property</var> <a>entry</a> in
                           <var>nest result</var>
