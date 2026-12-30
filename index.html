@@ -4886,8 +4886,9 @@ companyURL: "https://www.inria.fr/",
                           composed of <var>subject</var>, <var>property</var>, and
                           the result of using the
                           <a href="#object-to-rdf-conversion">Object to RDF Conversion algorithm</a>
-                          passing <var>item</var>
-                          <span class="changed">and <var>list triples</var></span>
+                          passing <var>item</var>,
+                          <span class="changed"><var>list triples</var>,
+                          and {{JsonLdOptions/rdfDirection}}</span>
                           to <var>triples</var> using its {{RdfGraph/add}} method,
                           unless the result is <code>null</code>,
                           indicating a <span class="changed">non-<a>well-formed</a> <a>resource</a></span>
@@ -4932,9 +4933,10 @@ companyURL: "https://www.inria.fr/",
     <section class="algorithm">
       <h3>Algorithm</h3>
 
-      <p>The algorithm takes as two arguments <var>item</var> which MUST be
+      <p>The algorithm takes two required arguments, <var>item</var> which MUST be
         either a <a>value object</a>, <a>list object</a>, or <a>node object</a>
-        and <var>list triples</var>, which is an empty array.</p>
+        and <var>list triples</var>, which is an empty array.
+        It also takes the optional input variable {{JsonLdOptions/rdfDirection}}.</p>
 
       <ol>
         <li>If <var>item</var> is a <a>node object</a> and the value of
@@ -4948,7 +4950,7 @@ companyURL: "https://www.inria.fr/",
           return the result of the
           <a href="#list-to-rdf-conversion">List Conversion algorithm</a>, passing
           the value associated with the <code>@list</code> <a>entry</a> from
-          <var>item</var> and <var>list triples</var>.
+          <var>item</var>, <var>list triples</var>, and {{JsonLdOptions/rdfDirection}}.
         </li>
         <li>Otherwise, <var>item</var> is a <a>value object</a>. Initialize
           <var>value</var> to the value associated with the <code>@value</code>
@@ -5071,9 +5073,10 @@ companyURL: "https://www.inria.fr/",
     <section class="algorithm">
       <h3>Algorithm</h3>
 
-      <p>The algorithm takes two inputs: an <a>array</a> <var>list</var>
+      <p>The algorithm takes two required inputs: an <a>array</a> <var>list</var>
         and an empty <a>array</a> <var>list triples</var> used for returning
-        the generated <a>triples</a>.</p>
+        the generated <a>triples</a>.
+        It also takes the optional input variable {{JsonLdOptions/rdfDirection}}.</p>
 
       <ol>
         <li>If <var>list</var> is empty, return <code>rdf:nil</code>.</li>
@@ -5085,8 +5088,9 @@ companyURL: "https://www.inria.fr/",
             <li class="changed">Initialize <var>embedded triples</var> to a new empty array.</li>
             <li>Initialize <var>object</var> to the result of using the
               <a href="#object-to-rdf-conversion">Object to RDF Conversion algorithm</a>
-              passing <var>item</var>
-              <span class="changed">and <var>embedded triples</var> for <var>list triples</var></span>.</li>
+              passing <var>item</var>,
+              <span class="changed"><var>embedded triples</var> for <var>list triples</var>,
+              and {{JsonLdOptions/rdfDirection}}</span>.</li>
             <li>Unless <var>object</var> is <code>null</code>, append a <a>triple</a>
               composed of <var>subject</var>, <code>rdf:first</code>, and <var>object</var>
               to <var>list triples</var>.</li>
@@ -6027,7 +6031,8 @@ companyURL: "https://www.inria.fr/",
             and <var>node map</var>.</li>
           <li>Invoke the <a href="#deserialize-json-ld-to-rdf-algorithm">Deserialize JSON-LD to RDF Algorithm</a>
             passing <var>node map</var>, <var>dataset</var>,
-            and the {{JsonLdOptions/produceGeneralizedRdf}} flag from <a data-lt="jsonldprocessor-toRdf-options">options</a>.
+            the {{JsonLdOptions/produceGeneralizedRdf}} flag,
+            and {{JsonLdOptions/rdfDirection}} from <a data-lt="jsonldprocessor-toRdf-options">options</a>.
             <div class="note">The use of <a>blank node identifiers</a> to label properties is obsolete,
               and may be removed in a future version of JSON-LD,
               as is the support for <a>generalized RDF Datasets</a>
