@@ -1,0 +1,23 @@
+{
+  "@always": "always",
+  "@any": "any",
+  "@base": "https://example.org/",
+  "@container": "@language",
+  "@default": "default",
+  "@embed": "@always",
+  "@explicit": true,
+  "@import": "https://example.org/context",
+  "@json": {},
+  "@never": "never",
+  "@none": "none",
+  "@null": "null",
+  "@omitDefault": true,
+  "@once": "once",
+  "@prefix": true,
+  "@preserve": "preserve",
+  "@propagate": true,
+  "@protected": true,
+  "@requireAll": true,
+  "@version": 1.1,
+  "@vocab": "https://example.org/"
+}
