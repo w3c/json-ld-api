@@ -1303,12 +1303,11 @@ companyURL: "https://www.inria.fr/",
                   </ol>
                 </li>
                 <li>Set <var>result</var> to the result of recursively calling this algorithm,
-                  respectively passing <var>result</var>, <var>loaded context</var>,
+                  passing <var>result</var> for <var>active context</var>,
+                  <var>loaded context</var> for <var>local context</var>,
                   <span class="changed">
-                    and the {{RemoteDocument/documentUrl}} of <var>context document</var>,
+                    the {{RemoteDocument/documentUrl}} of <var>context document</var> for <var>base URL</var>,
                   </span>
-                  for <var>active context</var>, <var>local context</var>,
-                  <span class="changed">and <var>base URL</var>,</span>
                   <span class="changed">a copy of</span> <var>remote contexts</var>,
                   <span class="changed"><var>validate scoped context</var>, and <var>override protected</var></span>.
                   <div class="note">If <var>context</var> was previously dereferenced,
