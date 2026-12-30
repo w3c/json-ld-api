@@ -4284,7 +4284,8 @@ companyURL: "https://www.inria.fr/",
         can be compacted to a <a>string</a> by returning the result of
         using the <a href="#iri-compaction">IRI Compaction algorithm</a>
         to compact the value associated with the <code>@id</code> <a>entry</a>.
-        Otherwise, <var>value</var> cannot be compacted and is returned as is.</p>
+        Otherwise, <var>value</var> cannot be compacted and
+        <span class="changed"><code>null</code> is returned</span>.</p>
 
       <p>For the latter case, it might be possible to compact <var>value</var>
         just into the value associated with the <code>@value</code> <a>entry</a>.
@@ -7044,12 +7045,16 @@ companyURL: "https://www.inria.fr/",
       For more information, refer to
       <a href="https://github.com/w3c/json-ld-api/issues/670">issue 670</a>.
     </li>
-    <li>2026-12-28: Handle the <code>@json</code> <a>type mapping</a> directly in
-      step 7 of the <a href="#compaction-algorithm">Compaction algorithm</a>.
-      Remove unused inverse context creation and map processing from the
-      <a href="#value-compaction">Value Compaction algorithm</a>,
-      which now returns a <a>scalar</a> or <code>null</code>.
+    <li>2026-12-28: Simplify the <a href="#value-compaction">Value Compaction algorithm</a>
+      by removing the unused inverse context and the copy of the input.
+      The algorithm now returns a <a>scalar</a> for a compacted value and <code>null</code> otherwise.
       For more information, refer to <a href="https://github.com/w3c/json-ld-api/issues/653">issue 653</a>.
+    </li>
+    <li>2026-12-28: Handle <a>JSON literals</a> directly in the
+      <a href="#compaction-algorithm">Compaction algorithm</a>.
+      When both the <a>type mapping</a> and <code>@type</code> are <code>@json</code>,
+      return <code>@value</code> unchanged. Keys inside JSON literals are no longer IRI compacted.
+      For more information, refer to <a href="https://github.com/w3c/json-ld-api/pull/766#discussion_r5086542882">the discussion in issue 653</a>.
     </li>
  </ul>
   </details>
