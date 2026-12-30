@@ -1309,7 +1309,7 @@ companyURL: "https://www.inria.fr/",
                     the {{RemoteDocument/documentUrl}} of <var>context document</var> for <var>base URL</var>,
                   </span>
                   <span class="changed">a copy of</span> <var>remote contexts</var>,
-                  <span class="changed">and <var>validate scoped context</var></span>.
+                  <span class="changed"><var>validate scoped context</var>, and <var>override protected</var></span>.
                   <div class="note">If <var>context</var> was previously dereferenced,
                     <a>processors</a> MUST make provisions for retaining the <var>base URL</var>
                     of that <a>context</a> for this step to enable the resolution of any
@@ -7055,6 +7055,12 @@ companyURL: "https://www.inria.fr/",
       the clause for <var>useNativeTypes</var>.
       For more information, refer to
       <a href="https://github.com/w3c/json-ld-api/issues/670">issue 670</a>.
+    </li>
+    <li>2026-12-27: Pass the <var>override protected</var> flag when the
+      <a href="#context-processing-algorithm">Context Processing Algorithm</a>
+      recursively processes a remote context. This allows remote property-scoped
+      contexts to override protected terms just as inline property-scoped contexts do.
+      For more information, refer to <a href="https://github.com/w3c/json-ld-api/issues/708">issue 708</a>.
     </li>
  </ul>
   </details>
