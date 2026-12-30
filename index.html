@@ -3495,7 +3495,8 @@ companyURL: "https://www.inria.fr/",
           <ol>
             <li>If the <a>term definition</a> for <var>active property</var>
               has a <a>type mapping</a> of <code>@json</code> and <var>element</var>
-              has an <code>@value</code> <a>entry</a>, return the value associated with that <a>entry</a>.</li>
+              has an <code>@type</code> <a>entry</a> whose value is <code>@json</code>,
+              return the value associated with the <code>@value</code> <a>entry</a> of <var>element</var>.</li>
             <li>Initialize <var>compacted value</var> to the result of using the
               <a href="#value-compaction">Value Compaction algorithm</a>,
               passing <var>active context</var>, <var>active property</var>,
@@ -4328,6 +4329,8 @@ companyURL: "https://www.inria.fr/",
                 the value associated with the <code>@id</code> <a>entry</a></span>.</li>
           </ol>
         </li>
+        <li class="changed">Otherwise, if <var>value</var> has an <code>@id</code> <a>entry</a>,
+          return <code>null</code>.</li>
         <li>Otherwise, if <var>value</var> has an <code>@type</code> <a>entry</a> whose
           value matches the <a>type mapping</a> of <var>active property</var>,
           <span class="changed">return</span> the value associated with the <code>@value</code> <a>entry</a>
@@ -4335,7 +4338,7 @@ companyURL: "https://www.inria.fr/",
         <li class="changed">Otherwise, if the <a>type mapping</a> of <var>active property</var> is <code>@none</code>,
           or <var>value</var> has an `@type` <a>entry</a>,
           and the value of `@type` in <var>value</var> does not match the <a>type mapping</a> of <var>active property</var>,
-          leave <var>value</var> as is, as value compaction is disabled.</li>
+          return <code>null</code>, as value compaction is disabled.</li>
         <li>Otherwise, if the value of the <code>@value</code> <a>entry</a> is not a <a>string</a>:
           <ol>
             <li>If <var>value</var> has an `@index` <a>entry</a>,
