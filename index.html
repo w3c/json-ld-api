@@ -5027,15 +5027,15 @@ companyURL: "https://www.inria.fr/",
               <ol>
                 <li>Initialize <var>literal</var> as a new <a>blank node</a>.</li>
                 <li>Create a new triple using <var>literal</var> as the subject,
-                  `rdf:value` as the predicate, and the value of `@value` in <var>item</var>
-                  as the object, and add it to <var>list triples</var>.</li>
+                  `rdf:value` as the predicate, and an <a>RDF literal</a> with lexical form <var>value</var>
+                  and datatype `xsd:string` as the object, and add it to <var>list triples</var>.</li>
                 <li>If the <var>item</var> has an entry for `@language`,
                   create a new triple using <var>literal</var> as the subject,
-                  `rdf:language` as the predicate, and <var>language</var>
-                  as the object, and add it to <var>list triples</var>.</li>
+                  `rdf:language` as the predicate, and an <a>RDF literal</a> with lexical form <var>language</var>
+                  and datatype `xsd:string` as the object, and add it to <var>list triples</var>.</li>
                 <li>Create a new triple using <var>literal</var> as the subject,
-                  `rdf:direction` as the predicate, and the value of `@direction` in <var>item</var>
-                  as the object, and add it to <var>list triples</var>.</li>
+                  `rdf:direction` as the predicate, and an <a>RDF literal</a> with the value of `@direction` in <var>item</var>
+                  as lexical form and datatype `xsd:string` as the object, and add it to <var>list triples</var>.</li>
               </ol>
             </li>
           </ol>
@@ -5266,15 +5266,15 @@ companyURL: "https://www.inria.fr/",
                   <ol>
                     <li>Delete the `@id` entry in <var>cl reference</var>.</li>
                     <li>Add an <a>entry</a> to <var>cl reference</var> for `@value` with the value taken
-                      from the `rdf:value` entry in <var>cl node</var>.</li>
+                      from the `@value` entry of the only item of the `rdf:value` entry in <var>cl node</var>.</li>
                     <li>Add an <a>entry</a> to <var>cl reference</var> for `@language` with the value taken
-                      from the `rdf:language` entry in <var>cl node</var>, if any.
+                      from the `@value` entry of the only item of the `rdf:language` entry in <var>cl node</var>, if any.
                       If that value is not <a>well-formed</a> according to
                       <a data-cite="BCP47#section-2.2.9">section 2.2.9</a> of [[BCP47]],
                       an <a data-link-for="JsonLdErrorCode">invalid language-tagged string</a>
                       error has been detected and processing is aborted.</li>
                     <li>Add an <a>entry</a> to <var>cl reference</var> for `@direction` with the value taken
-                      from the `rdf:direction` entry in <var>cl node</var>, if any.
+                      from the `@value` entry of the only item of the `rdf:direction` entry in <var>cl node</var>, if any.
                       If that value is not `"ltr"` or `"rtl"`, an
                       <a data-link-for="JsonLdErrorCode">invalid base direction</a>
                       error has been detected and processing is aborted.</li>
