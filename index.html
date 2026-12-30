@@ -2255,7 +2255,7 @@ companyURL: "https://www.inria.fr/",
         </aside>
 
         <aside class="example" data-ignore title="Language map term with language value">
-          <p>Given the <a>entry</a> <code>{"http://example.org/t": {"@value": "foo", "@type": "http:/example.org/type"}}</code>,
+          <p>Given the <a>entry</a> <code>{"http://example.org/t": {"@value": "foo", "@language": "en"}}</code>,
             The algorithm will be invoked as follows:</p>
           <dl>
             <dt><var>containers</var></dt>
@@ -2263,7 +2263,7 @@ companyURL: "https://www.inria.fr/",
             <dt><var>type/language</var></dt>
             <dd><code>@language</code></dd>
             <dt><var>preferred values</var></dt>
-            <dd><code>["en", "@none"]</code></dd>
+            <dd><code>["en", "@none", "@any"]</code></dd>
           </dl>
           <p>The <var>value map</var> will be set to <code>{"@none": "t"}</code>,
             as <var>preferred values</var> contains <code>"@none"</code>,
@@ -2310,7 +2310,7 @@ companyURL: "https://www.inria.fr/",
             <dt><var>type/language</var></dt>
             <dd><code>@type</code></dd>
             <dt><var>preferred values</var></dt>
-            <dd><code>["http:/example.org/type", "@none"]</code></dd>
+            <dd><code>["http:/example.org/type", "@none", "@any"]</code></dd>
           </dl>
           <p>The <var>value map</var> will be set to <code>{"http:/example.org/type": "t"}</code>,
             as <var>preferred values</var> contains <code>"http:/example.org/type"</code>,
@@ -2326,10 +2326,10 @@ companyURL: "https://www.inria.fr/",
             <dt><var>type/language</var></dt>
             <dd><code>@language</code></dd>
             <dt><var>preferred values</var></dt>
-            <dd><code>["@null", "@none"]</code></dd>
+            <dd><code>["@null", "@none", "@any"]</code></dd>
           </dl>
-          <p>The <var>value map</var> will be set to <code>{"@none": "t"}</code>,
-            as no key in <var>preferred values</var> matches a key in <var>value map</var>,
+          <p>The <var>value map</var> will be set to <code>{}</code>.
+            As no key in <var>preferred values</var> matches a key in <var>value map</var>,
             the algorithm returns <code>null</code> and no term is found.</p>
         </aside>
 
@@ -2342,7 +2342,7 @@ companyURL: "https://www.inria.fr/",
             <dt><var>type/language</var></dt>
             <dd><code>@type</code></dd>
             <dt><var>preferred values</var></dt>
-            <dd><code>["@id", "@vocab", "@none"]</code></dd>
+            <dd><code>["@id", "@vocab", "@none", "@any"]</code></dd>
           </dl>
           <p>The <var>value map</var> will be set to <code>{"http:/example.org/type": "t"}</code>,
             as no key in <var>preferred values</var> matches a key in <var>value map</var>,
