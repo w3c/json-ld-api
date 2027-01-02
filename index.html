@@ -6616,7 +6616,7 @@ companyURL: "https://www.inria.fr/",
       Such a processor supports <dfn>HTML script extraction</dfn>.</p>
 
     <section id="process-html"><h3>Process HTML</h3>
-      <p>This sections describe an extension to the algorithm specified
+      <p>This section describes an extension to the algorithm specified
         in <a>LoadDocumentCallback</a> to support extracting JSON-LD from HTML.</p>
 
       <p><a href="#LoadDocumentCallback-step-2">Step 2</a> is updated to add the following: A processor supporting <a>HTML script extraction</a> MUST include <code>text/html</code> at any preference level
@@ -6661,7 +6661,7 @@ companyURL: "https://www.inria.fr/",
           set <var>document</var> to the result of the
           <a href="#extract-script-content">Extract Script Content algorithm</a>,
           using <var>source</var>, rejecting <var>promise</var>
-          with a <a>JsonLdError</a> whose code set from the result, if an error is detected
+          with a <a>JsonLdError</a> whose code is set from the result, if an error is detected
           and processing is terminated.
         </li>
         <li>Otherwise, <var>source</var> is undefined.
@@ -6676,7 +6676,7 @@ companyURL: "https://www.inria.fr/",
                 <li>Set <var>source</var> to its <a data-cite="DOM#dom-node-textcontent">textContent</a>.</li>
                 <li>Set <var>script content</var> to the result of the <a href="#extract-script-content">Extract Script Content algorithm</a>,
                   using <var>source</var>, rejecting <var>promise</var>
-                  with a <a>JsonLdError</a> whose code set from the result, if an error is detected
+                  with a <a>JsonLdError</a> whose code is set from the result, if an error is detected
                   and processing is terminated.</li>
                 <li>If <var>script content</var> is an <a>array</a>, merge it to the end of <var>document</var>.</li>
                 <li>Otherwise, append <var>script content</var> to <var>document</var>.</li>
@@ -6690,7 +6690,7 @@ companyURL: "https://www.inria.fr/",
     <section id="extract-script-content" class="algorithm">
       <h3>Extract Script Content Algorithm</h3>
 
-      <p>The algorithm extracts the text content a
+      <p>The algorithm extracts the text content of a
         <a>JSON-LD script element</a> into a <a>map</a> or <a>array</a> of <a>maps</a>.
         A <dfn>JSON-LD script element</dfn> is a <a data-cite="HTML/scripting.html#the-script-element">script element</a>
         within an HTML [[HTML]] document with the <a data-cite="HTML/semantics.html#attr-link-type">type attribute</a> set to
